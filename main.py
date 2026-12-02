@@ -21,7 +21,7 @@ while True:
         if bokstav in gissade_bokstaver:
             ordet = ordet + bokstav
         else:
-            ordet = ordet + "_"
+            ordet = ordet + "*"
 
     print("Ordet är:", ordet)
 
