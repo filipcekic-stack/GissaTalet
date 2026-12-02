@@ -1,54 +1,45 @@
 import random
+from Ordlista import ordlista
 
-usr = input("Vad är ditt användarnamn? ")
-tur = int(input("Hur många rundor vill du spela? "))
+print("Välkommen till ordgissningsspelett!")
 
-valen = ['sten', 'sax', 'påse']
+ord = ordlista
 
+hemligt_ord = random.choice(ord)
 
-spelar_poang = 0
-dator_poang = 0
+gissade_bokstaver = []
+forsok = 0
 
-for i in range(tur):
-    print(f"\n--- Runda {i + 1} ---")
+print("Jag tänker på ett ord med 9 bokstäver.")
+print("Du ska gissa en bokstav i taget.")
 
-    spelar_val = input("Sten, sax eller påse: ").lower()
+while True:
 
-    if spelar_val not in valen:
-        print("Ogiltigt val! Försök igen.")
-        continue
+    ordet = ""
 
-    dator_val = random.choice(valen)
+    for bokstav in hemligt_ord:
+        if bokstav in gissade_bokstaver:
+            ordet = ordet + bokstav
+        else:
+            ordet = ordet + "_"
 
-    print(f"Datorn valde: {dator_val}")
+    print("Ordet är:", ordet)
 
-    if spelar_val == dator_val:
-        print("Det blev oavgjort!")
+    if ordet == hemligt_ord:
+        print("Grattis! Du gissade hela ordet!")
+        print("Du klarade det på", forsok, "försök!")
+        break
 
-    elif (spelar_val == "sten" and dator_val == "sax") or \
-         (spelar_val == "sax" and dator_val == "påse") or \
-         (spelar_val == "påse" and dator_val == "sten"):
+    gissning = input("Gissa en bokstav: ")
+    gissning = gissning.lower()
 
-        print("Du vann!")
-        spelar_poang += 1
+    gissade_bokstaver.append(gissning)
 
+    forsok = forsok + 1
+
+    if gissning in hemligt_ord:
+        print("Rätt bokstav!")
     else:
-        print("Datorn vann!")
-        dator_poang += 1
+        print("Fel bokstav!")
 
-    print(f"\n{usr}: {spelar_poang} poäng")
-    print(f"Datorn: {dator_poang} poäng")
-
-
-print("\n===== SPELET ÄR SLUT =====")
-print(f"{usr}: {spelar_poang} poäng")
-print(f"Datorn: {dator_poang} poäng")
-
-if spelar_poang > dator_poang:
-    print(f"Grattis {usr}, du vann hela spelet!")
-
-elif dator_poang > spelar_poang:
-    print("Datorn vann hela spelet!")
-
-else:
-    print("Hela spelet blev oavgjort!")
+print("Tack för att du spelade!")
