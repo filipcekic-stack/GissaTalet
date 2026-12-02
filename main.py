@@ -8,10 +8,10 @@ ord = ordlista
 hemligt_ord = random.choice(ord)
 
 gissade_bokstaver = []
-forsok = 0
+försök = 0
 
-print("Jag tänker på ett ord med 9 bokstäver.")
-print("Du ska gissa en bokstav i taget.")
+print("Jag tänker på ett ord med 5 och 9 bokstäver.")
+print("Du ska försöka gissa talett.")
 
 while True:
 
@@ -26,8 +26,8 @@ while True:
     print("Ordet är:", ordet)
 
     if ordet == hemligt_ord:
-        print("Grattis! Du gissade hela ordet!")
-        print("Du klarade det på", forsok, "försök!")
+        print("Grattis! Du gissade ordet!")
+        print("Du klarade det på", försök, "försök!")
         break
 
     gissning = input("Gissa en bokstav: ")
@@ -35,7 +35,7 @@ while True:
 
     gissade_bokstaver.append(gissning)
 
-    forsok = forsok + 1
+    försök = försök + 1
 
     if gissning in hemligt_ord:
         print("Rätt bokstav!")
